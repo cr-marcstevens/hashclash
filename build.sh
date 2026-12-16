@@ -18,7 +18,7 @@ fi
 # default values for boost library version and install location
 # (if not already defined in environment)
 
-: ${BOOST_VERSION:=1.88.0}
+: ${BOOST_VERSION:=1.93.0}
 : ${BOOST_INSTALL_PREFIX:=$(pwd)/boost-$BOOST_VERSION}
 : ${INCLUDE_DIRS:="/usr/include /usr/local/include $SDK_PATH/usr/include"}
 
@@ -34,21 +34,19 @@ function check_for_tool
 	echo "found"
 }
 
+# missing libraries are built locally by install_boost.sh
+need_boost_install=no
 function check_for_library
 {
-	echo -n "[*] checking for system library: $1: "
-	have_lib=no
-	for d in ${INCLUDE_DIRS}; do
+	echo -n "[*] checking for library: $1: "
+	for d in ${INCLUDE_DIRS} ${BOOST_INSTALL_PREFIX}/include; do
 		if [ -f $d/$2 ]; then
-			have_lib=yes
-			break
+			echo "found in $d"
+			return 0
 		fi
 	done
-	if [ "${have_lib}" = "no" ]; then
-		echo "*** error missing ***"
-		exit 1
-	fi
-	echo "found"
+	echo "missing: will be built by install_boost.sh"
+	need_boost_install=yes
 }
 
 
@@ -65,7 +63,7 @@ check_for_library libbz2-dev bzlib.h
 # Check for local boost libraries and compile it if necessary
 
 echo -n "[*] Checking for local boost (version ${BOOST_VERSION}): "
-if [ ! -f ${BOOST_INSTALL_PREFIX}/include/boost/version.hpp ]; then
+if [ ! -f ${BOOST_INSTALL_PREFIX}/include/boost/version.hpp ] || [ "${need_boost_install}" = "yes" ]; then
 	echo "need to compile"
 	echo "[*] Run: ./install_boost.sh"
 	export BOOST_VERSION

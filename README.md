@@ -19,6 +19,8 @@ If you like HashClash and use it more often then please consider becoming a spon
 - zlib & bzip2 libraries
 
   `sudo apt-get install zlib1g-dev libbz2-dev`
+
+  (if missing, `install_boost.sh` builds local copies of zlib and bzip2 next to boost)
   
 - Optional: CUDA
   
@@ -40,7 +42,7 @@ If you like HashClash and use it more often then please consider becoming a spon
 
   Override default boost version and/or installation directory as follows:
   
-  `BOOST_VERSION=1.88.0 BOOST_INSTALL_PREFIX=$HOME/boost/boost-1.88.0 ./install_boost.sh`
+  `BOOST_VERSION=1.93.0 BOOST_INSTALL_PREFIX=$HOME/boost/boost-1.93.0 ./install_boost.sh`
   
 - Build configure script
 
@@ -48,7 +50,7 @@ If you like HashClash and use it more often then please consider becoming a spon
   
 - Run configure (with boost installed in `$(pwd)/boost-VERSION` by `install_boost.sh`)
 
-  `./configure --with-boost=$(pwd)/boost-1.88.0 [--without-cuda|--with-cuda=/usr/local/cuda-X.X]`
+  `./configure --with-boost=$(pwd)/boost-1.93.0 [--without-cuda|--with-cuda=/usr/local/cuda-X.X]`
 
 - Build programs
 
